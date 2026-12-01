@@ -63,7 +63,9 @@ Không có lỗi chức năng nào được tái hiện trong các luồng guest
 - Environment variables frontend cần có: `VITE_SUPABASE_URL`, `VITE_SUPABASE_PUBLISHABLE_KEY`.
 - Không tìm thấy liên kết Vercel trong worktree (`.vercel/project.json`); deployment settings và trạng thái deployment chưa xác minh.
 - Không xác minh được trạng thái apply migration, cấu hình bucket/policy, Edge Function hoặc redirect URLs trong Supabase dashboard.
-- Commit, push và Pull Request: chưa thực hiện tại thời điểm ghi báo cáo.
+- Commit local: `b6819c9` (`Polish My Love copy and handover`).
+- Push: BLOCKED — GitHub trả HTTP 403, từ chối quyền ghi vào `XuanPhuc2108/Hong-Anh.git` cho tài khoản `xuanphucgh001`.
+- Pull Request: chưa tạo vì branch chưa push được lên remote.
 
 ## 6. Việc còn lại trước khi phát hành
 
