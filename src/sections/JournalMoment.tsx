@@ -55,8 +55,8 @@ export function JournalMoment() {
           <i className="journal-flight__petal journal-flight__petal--one" />
           <i className="journal-flight__petal journal-flight__petal--two" />
         </div>
-        <h2 id="journal-moment-title" className="mo-la__type">Mỗi trang, một kỷ niệm</h2>
-        <p className="mo-la__sub">Mốc thời gian, ảnh và ghi chú đã được cất trong cuốn nhật ký.</p>
+        <h2 id="journal-moment-title" className="mo-la__type">Mốc ngày, ảnh và thư</h2>
+        <p className="mo-la__sub">Mỗi mục có chỗ riêng trong nhật ký của hai bạn.</p>
       </div>
     </section>
   );

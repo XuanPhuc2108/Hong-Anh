@@ -77,7 +77,7 @@ export function GuestJournalSpaces({ onRequestSignIn }: { onRequestSignIn: (retu
         <div className="section-lead section-lead--wide">
           <span className="section-kicker">Kho ảnh</span>
           <h2 id="guest-spaces-title">Ba không gian ảnh</h2>
-          <p>Ba cuốn album riêng, mỗi cuốn lưu một phần câu chuyện của Phúc và Ánh.</p>
+          <p>Ba album để tách ảnh chung, ảnh Phúc đăng và ảnh Ánh đăng.</p>
         </div>
 
         <div className="space-portals" role="group" aria-label="Chọn album ảnh">
@@ -284,7 +284,7 @@ export function JournalSpaces({
       caption: image.caption || '',
       date: '',
       source: 'existing',
-      note: 'Ảnh hiện có chỉ xem được; chỉnh sửa và xóa cần kết nối lưu trữ.',
+      note: 'Ảnh cũ chỉ xem được trong ứng dụng.',
     })),
     [gallery]
   );
@@ -354,7 +354,7 @@ export function JournalSpaces({
     setActiveSpace(albumId);
     await refreshSharedPhotos();
     const target = GALLERY_ALBUMS.find((item) => item.id === albumId);
-    setNotice(`Đã thêm ${count} ảnh vào album ${target?.title ?? 'đã chọn'} chung.`);
+    setNotice(`Đã tải ${count} ảnh lên album “${target?.title ?? 'đã chọn'}”.`);
   };
 
   const updatePhoto = async (image: GalleryImage) => {
@@ -362,7 +362,7 @@ export function JournalSpaces({
     else await localRepository.updatePhoto(image);
     setActiveSpace(image.albumId);
     await Promise.all([refreshLocalPhotos(), refreshSharedPhotos()]);
-    setNotice('Đã lưu thay đổi trong album chung.');
+    setNotice(image.storagePath ? 'Đã lưu thay đổi lên album chung.' : 'Đã lưu thay đổi trên thiết bị này.');
   };
 
   const deletePhoto = async (image: GalleryImage) => {
@@ -411,7 +411,7 @@ export function JournalSpaces({
         <div className="section-lead section-lead--wide">
           <span className="section-kicker">Kho ảnh</span>
           <h2 id="spaces-title">Ba không gian ảnh</h2>
-          <p>Mỗi album giữ một phần câu chuyện riêng. Chọn album để xem hoặc thêm ảnh.</p>
+          <p>Chọn album để xem ảnh đã lưu hoặc thêm ảnh mới.</p>
         </div>
 
         <div className="space-portals" role="group" aria-label="Chọn album ảnh">
@@ -502,8 +502,8 @@ export function JournalSpaces({
           ) : !loading && (
             <div className={`gallery-empty gallery-empty--${album.style}`}>
               <SpaceGlyph id={activeSpace} />
-              <h4>Chưa có ảnh nào ở đây.</h4>
-              <p>Thêm ảnh để bắt đầu lưu những khoảnh khắc trong album này.</p>
+              <h4>Album này chưa có ảnh.</h4>
+              <p>Chọn ảnh từ điện thoại để thêm vào album.</p>
               <button type="button" className="photo-button photo-button--quiet" onClick={() => setShowUploader(true)}>
                 <Plus size={16} aria-hidden /> Chọn ảnh
               </button>

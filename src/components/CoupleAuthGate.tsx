@@ -370,10 +370,10 @@ export function CoupleAuthGate({ children }: CoupleAuthGateProps) {
               ) : (
                 <>
               <label>
-                <span><Mail size={15} aria-hidden /> {loginFor === 'Ánh' ? 'Email hoặc username' : 'Email'}</span>
+                <span><Mail size={15} aria-hidden /> {forgotPassword ? 'Email tài khoản' : loginFor === 'Ánh' ? 'Email hoặc username' : 'Email'}</span>
                 <input
-                  type={loginFor === 'Ánh' ? 'text' : 'email'}
-                  autoComplete="username"
+                  type={loginFor === 'Ánh' && !forgotPassword ? 'text' : 'email'}
+                  autoComplete={forgotPassword ? 'email' : 'username'}
                   inputMode="email"
                   value={email}
                   onChange={(event) => setEmail(event.target.value)}
@@ -417,7 +417,10 @@ export function CoupleAuthGate({ children }: CoupleAuthGateProps) {
                 className="auth-card__secondary"
                 disabled={busy}
                 onClick={() => {
-                  setForgotPassword((value) => !value);
+                  setForgotPassword((value) => {
+                    if (!value) setEmail('');
+                    return !value;
+                  });
                   setError('');
                   setNotice('');
                 }}

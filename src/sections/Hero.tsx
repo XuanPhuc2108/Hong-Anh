@@ -6,7 +6,7 @@ import { BotanicalAccent } from '@/components/BotanicalAccent';
 
 export function Hero({ mode = 'member' }: { mode?: 'member' | 'guest' }) {
   const { playSound } = useSound();
-  const typewriter = useTypewriter('Nay có dì dui hông', 420, 72, () => playSound('key'));
+  const typewriter = useTypewriter('Hôm nay có gì mới hong?', 420, 72, () => playSound('key'));
   const artRef = useRef<HTMLDivElement>(null);
   const coverRef = useRef<HTMLImageElement>(null);
 
@@ -15,7 +15,7 @@ export function Hero({ mode = 'member' }: { mode?: 'member' | 'guest' }) {
       <div className="hero-grid">
         <div className="hero-copy">
           <h1 id="hero-title">Nhật ký của<br /><em>Phúc &amp; Ánh.</em></h1>
-          <p className="hero-type" aria-label={typewriter.done ? undefined : 'Nay có dì dui hông'}>
+          <p className="hero-type" aria-label={typewriter.done ? undefined : 'Hôm nay có gì mới hong?'}>
             {typewriter.output}<span className="type-cursor" aria-hidden />
           </p>
           <div className="hero-actions">

@@ -253,7 +253,7 @@ export function OurStory({ memories }: { memories: MemoryRecord[] }) {
       <div className="journey-wrap">
         <div className="section-lead">
           <h2 id="journey-title">Hai dấu mốc của tụi mình</h2>
-          <p>Hai ngày quan trọng đã được xác nhận, cùng những kỷ niệm đang có trong kho.</p>
+          <p>Hai mốc ngày đã được xác nhận. Mốc khác chỉ hiện khi đã có dữ liệu.</p>
           <BotanicalAccent kind="flower" className="journey-flower" />
         </div>
         <div ref={trackRef} className="journey-track">
