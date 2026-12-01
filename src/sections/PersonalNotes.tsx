@@ -33,7 +33,7 @@ export function PersonalNotes({ notes, stories, userId }: { notes: NoteRecord[];
       <div className="corner-section-head">
         <span className="section-kicker">Ghi chú nhỏ</span>
         <h3 id="notes-title">Mấy điều muốn nhớ</h3>
-        <p>Cất lại câu nói, thói quen hay chi tiết bạn muốn giữ.</p>
+        <p>Ghi lại câu nói hoặc chi tiết bạn muốn nhớ.</p>
       </div>
       {(notes.length > 0 || stories.length > 0 || localNotes.length > 0) ? (
         <div className="note-pages">
@@ -84,11 +84,11 @@ export function PersonalNotes({ notes, stories, userId }: { notes: NoteRecord[];
         </div>
       )}
       <form className="note-create" onSubmit={addNote}>
-        <label htmlFor="new-note-title">Tiêu đề chiếc ghi chú</label>
+        <label htmlFor="new-note-title">Tiêu đề</label>
         <input id="new-note-title" value={draft.title} onChange={(event) => setDraft({ ...draft, title: event.target.value })} maxLength={80} required />
         <label htmlFor="new-note-body">Nội dung</label>
         <textarea id="new-note-body" value={draft.body} onChange={(event) => setDraft({ ...draft, body: event.target.value })} maxLength={600} rows={3} required />
-        <button type="submit" className="note-create__button"><Plus size={16} aria-hidden /> Cất ghi chú</button>
+        <button type="submit" className="note-create__button"><Plus size={16} aria-hidden /> Lưu ghi chú</button>
       </form>
       {storageError && <p className="storage-message" role="status">{storageError}</p>}
       <p className="local-only-note">Ghi chú chỉ lưu trên thiết bị này.</p>

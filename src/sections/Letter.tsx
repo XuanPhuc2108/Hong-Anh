@@ -22,7 +22,7 @@ export function GuestLetterPreview({ onRequestSignIn }: { onRequestSignIn: (retu
         <div>
           <p className="section-kicker">Thư tay</p>
           <h2 id="guest-letter-title">Những lá thư</h2>
-          <p>Một góc nhỏ để Phúc và Ánh gửi nhau những điều muốn nói.</p>
+          <p>Soạn thư, gửi cho nhau và xem thư đã được mở chưa.</p>
         </div>
         <button type="button" className="photo-button photo-button--quiet" disabled aria-disabled="true">
           <LockKeyhole size={16} aria-hidden /> Viết thư mới
@@ -184,9 +184,9 @@ export function Letter({ identity }: { identity: CoupleIdentity }) {
       ? 'Chưa có lá thư nào trong mục này.'
       : 'Chưa có bản nháp nào.';
   const emptyText = tab === 'received'
-    ? 'Khi người còn lại gửi thư, thư sẽ xuất hiện ở đây.'
+    ? 'Khi người kia gửi thư, thư sẽ hiện ở đây.'
     : tab === 'sent'
-      ? 'Những lá thư bạn gửi sẽ được lưu trong hộp thư chung.'
+    ? 'Thư bạn gửi sẽ hiện ở đây.'
       : 'Bản nháp được lưu trên thiết bị này.';
 
   return (
@@ -195,7 +195,7 @@ export function Letter({ identity }: { identity: CoupleIdentity }) {
         <div>
           <p className="section-kicker">Thư tay</p>
           <h2 id="love-mailbox-title">Những lá thư</h2>
-          <p>Thư được gửi vào hộp thư riêng chung của Phúc và Ánh.</p>
+          <p>Gửi thư cho nhau và xem trạng thái đã mở trong hộp thư chung.</p>
         </div>
         <button
           type="button"

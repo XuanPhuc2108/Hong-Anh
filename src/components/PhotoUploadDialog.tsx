@@ -234,7 +234,7 @@ export function PhotoUploadDialog({ initialAlbum, uploader, onClose, onUpload, o
           <p className="photo-uploader"><span>Người đăng</span><strong>{uploader}</strong></p>
           <label className="photo-form-grid__wide">
             <span>Chú thích</span>
-            <input value={caption} onChange={(event) => setCaption(event.target.value)} maxLength={240} placeholder="Ví dụ: Buổi chiều ở Đà Lạt" />
+            <input value={caption} onChange={(event) => setCaption(event.target.value)} maxLength={240} placeholder="Viết chú thích ngắn" />
           </label>
           <label>
             <span>Ngày chụp hoặc ngày kỷ niệm</span>

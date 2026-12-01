@@ -18,8 +18,8 @@ export function Corner({
       <div className="corner-wrap">
         <div className="section-lead">
           <span className="section-kicker">Góc riêng</span>
-          <h2 id="corner-title">Những điều muốn giữ lại</h2>
-          <p>Ghi chú, việc muốn làm cùng nhau và những lá thư dành riêng cho nhau.</p>
+          <h2 id="corner-title">Góc riêng của tụi mình</h2>
+          <p>Ghi chú và danh sách việc muốn làm lưu trên thiết bị này; thư gửi đi nằm trong hộp thư chung.</p>
         </div>
         <div className="corner-grid">
           <Wishlist userId={identity.userId} />
