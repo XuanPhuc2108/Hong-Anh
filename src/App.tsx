@@ -12,7 +12,7 @@ import { OurStory } from '@/sections/OurStory';
 import { GuestJournalSpaces, JournalSpaces } from '@/sections/JournalSpaces';
 import { OurSoundtrack } from '@/sections/OurSoundtrack';
 import { Corner } from '@/sections/Corner';
-import { TodayTogether } from '@/sections/TodayTogether';
+import { GuestTodayTogether, TodayTogether } from '@/sections/TodayTogether';
 import { CoupleAuthGate, type CoupleAccess } from '@/components/CoupleAuthGate';
 import type { CoupleIdentity } from '@/lib/photoLetterRepository';
 import { GuestLetterPreview } from '@/sections/Letter';
@@ -158,7 +158,7 @@ function AppContent({
       <FloatingNav identity={identity} onSignOut={onSignOut} />
       <main id="main" tabIndex={-1} className="site-content">
         <Hero />
-        <TodayTogether userId={identity.userId} />
+        <TodayTogether identity={identity} />
         <RelationshipCounter />
         <JournalMoment />
         <OurStory memories={data.memories} />
@@ -184,6 +184,7 @@ function GuestContent({ onRequestSignIn }: Extract<CoupleAccess, { mode: 'guest'
       <FloatingNav mode="guest" onRequestSignIn={onRequestSignIn} />
       <main id="main" tabIndex={-1} className="site-content">
         <Hero mode="guest" />
+        <GuestTodayTogether onRequestSignIn={onRequestSignIn} />
         <GuestJournalSpaces onRequestSignIn={onRequestSignIn} />
         <GuestLetterPreview onRequestSignIn={onRequestSignIn} />
       </main>
